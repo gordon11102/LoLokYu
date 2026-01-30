@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo Lok Yu's Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #FECBCB;
+            --secondary-color: #f8a5a5;
+            --accent-color: #e74c3c;
+            --light-color: #ffffff;
+            --dark-color: #333333;
+            --text-color: #555555;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            scroll-behavior: smooth;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--dark-color);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(254, 203, 203, 0.95) !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            color: var(--dark-color) !important;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-color) !important;
+        }
+        
+        .navbar-brand {
+            color: var(--dark-color) !important;
+            font-weight: bold;
+        }
+        
+        .experience-item {
+            padding: 20px;
+            border-left: 3px solid var(--secondary-color);
+            position: relative;
+            margin-bottom: 30px;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            left: -9px;
+            top: 25px;
+        }
+        
+        .contact-info i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-outline-light {
+            color: var(--dark-color);
+            border-color: var(--dark-color);
+        }
+        
+        .btn-outline-light:hover {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: white;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            padding: 2rem 0;
+        }
+        
+        .profile-image-container {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 0 auto 2rem;
+            position: relative;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-image-placeholder {
+            color: #adb5bd;
+            font-size: 4rem;
+        }
+        
+        .resume-section {
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .resume-section h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f8f9fa;
+            padding-bottom: 0.5rem;
+        }
+        
+        .skill-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            height: 100%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .skill-card h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .skill-card ul {
+            padding-left: 1.2rem;
+        }
+        
+        .skill-card li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-image-container {
+            width: 100%;
+            height: 200px;
+            background-color: #f8f9fa;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .project-image-placeholder {
+            color: #adb5bd;
+            font-size: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                text-align: center;
+                padding: 2rem 0;
+                height: auto;
+                min-height: 100vh;
+            }
+            
+            .section-title::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .section-title {
+                text-align: center;
+            }
+            
+            .profile-image-container {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar">
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-light fixed-top bg-transparent">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Lo Lok Yu's Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resume">Resume</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-3 fw-bold mb-4">Hello, I'm Lo Lok Yu!</h1>
+                    <h2 class="h3 mb-4">New Media & Communication Student</h2>
+                    <p class="lead mb-4">Year One student at HKU SPACE with a passion for digital media and creative communication.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#contact" class="btn btn-light btn-lg px-4">Contact Me</a>
+                        <a href="#about" class="btn btn-outline-light btn-lg px-4">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-6 d-none d-md-block">
+                    <div class="text-center">
+                      <img src="images/IMG_5253.jpg" alt="Lo Lok Yu" class="img-fluid rounded-circle" style="width: 300px; height: 300px; object-fit: cover;">
+                            <circle cx="300" cy="300" r="280" fill="#ffffff" />
+                            <path d="M300 150C218.5 150 150 218.5 150 300C150 381.5 218.5 450 300 450C381.5 450 450 381.5 450 300C450 218.5 381.5 150 300 150ZM300 400C246.5 400 200 353.5 200 300C200 246.5 246.5 200 300 200C353.5 200 400 246.5 400 300C400 353.5 353.5 400 300 400Z" fill="#FECBCB" />
+                            <circle cx="300" cy="230" r="40" fill="#f8a5a5" />
+                            <path d="M230 350C230 310 270 280 300 280C330 280 370 310 370 350C370 390 340 400 300 400C260 400 230 390 230 350Z" fill="#f8a5a5" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <p class="lead">My name is Lo Lok Yu, a Year One student studying New Media and Communication in HKU SPACE.</p>
+                    <p>I am passionate about exploring the intersection of technology and communication in today's digital landscape. My studies focus on developing skills in digital media creation, strategic communication, and understanding how new technologies shape the way we connect and share information.</p>
+                    <p>As a student in this rapidly evolving field, I am constantly learning and adapting to new platforms and communication strategies. I believe in the power of effective communication to create meaningful connections and drive positive change.</p>
+                    <div class="mt-4">
+                        <a href="#resume" class="btn btn-primary">View My Resume</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <!-- Place for photo beside introduction -->
+                    <div class="profile-image-container">
+                        <div class="profile-image-placeholder">
+                            <img src="images/IMG_5251.jpg" alt="Lo Lok Yu" class="img-fluid rounded-circle" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <!-- In a real implementation, this would be replaced with an actual image -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+        <div class="container">
+            <h2 class="section-title">Resume</h2>
+            
+            <div class="resume-section">
+                <h4><i class="bi bi-mortarboard me-2"></i>Education</h4>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Higher Diploma in New Media and Communication</h5>
+                        <p class="text-muted">HKU SPACE</p>
+                        <p>Year One Student (Current)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Secondary School Education</h5>
+                        <p class="text-muted">St. Francis' Canossian College</p>
+                        <p>2018-2024</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resume-section">
+                <h4><i class="bi bi-briefcase me-2"></i>Working Experience</h4>
+                <div class="mb-4">
+                    <h5>Part-time Worker</h5>
+                    <p class="text-muted">Bel-air Clubhouse</p>
+                    <p>Responsibilities include customer service, facility management, and administrative tasks. Developed strong communication and interpersonal skills through daily interactions with club members.</p>
+                </div>
+            </div>
+            
+            <div class="resume-section">
+                <h4><i class="bi bi-calendar-event me-2"></i>Past Activities</h4>
+                <div class="mb-4">
+                    <h5>Editing Class Training</h5>
+                    <p>Participated in specialized training for various editing software and techniques, enhancing my skills in digital content creation and post-production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <h4><i class="bi bi-chat-dots me-2"></i>Communication</h4>
+                        <ul>
+                            <li>Daily communication skills trained in working environment</li>
+                            <li>Cantonese (Native)</li>
+                            <li>English (Proficient)</li>
+                            <li>Putonghua (Proficient)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <h4><i class="bi bi-camera me-2"></i>Multimedia Production</h4>
+                        <ul>
+                            <li>Photo editing with Adobe Photoshop & Lightroom</li>
+                            <li>Sound editing with Adobe Audition</li>
+                            <li>Video editing skills</li>
+                            <li>Photography and filming techniques</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <h4><i class="bi bi-laptop me-2"></i>Technology</h4>
+                        <ul>
+                            <li>Web page creation</li>
+                            <li>Data analytics</li>
+                            <li>Digital content creation tools</li>
+                            <li>Social media management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Project Experience</h2>
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="experience-item">
+                        <h4>Motion Graphics for Presentation</h4>
+                        <p>Created dynamic motion graphics to enhance presentations, incorporating visual storytelling techniques and animation principles to effectively communicate complex ideas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="experience-item">
+                        <h4>Digital Sound Production</h4>
+                        <p>Produced and edited audio content using professional tools, focusing on clarity, balance, and creative sound design to enhance multimedia projects.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="experience-item">
+                        <h4>Web Page Authoring</h4>
+                        <p>Designed and developed responsive web pages, applying principles of user experience and visual design to create engaging online content.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <!-- First project photo placeholder -->
+                    <div class="project-image-container">
+                        <div class="project-image-placeholder">
+                            <i class="bi bi-image"></i>
+                            <img src="images/IMG_5249.jpg" alt="Lo Lok Yu" class="img-fluid">
+                            <p class="mt-2">Project Photo 1</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <!-- Second project photo placeholder -->
+                    <div class="project-image-container">
+                        <div class="project-image-placeholder">
+                            <i class="bi bi-image"></i>
+                            <img src="images/IMG_5250 (1) (1).jpg" alt="Lo Lok Yu" class="img-fluid">
+                            <p class="mt-2">Project Photo 2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="contact-info">
+                                <div class="d-flex align-items-center mb-4">
+                                    <i class="bi bi-envelope"></i>
+                                    <div>
+                                        <h5 class="mb-0">Email</h5>
+                                        <p class="mb-0">lolokyuu52@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-4">
+                                    <i class="bi bi-telephone"></i>
+                                    <div>
+                                        <h5 class="mb-0">Phone</h5>
+                                        <p class="mb-0">+852 53398117</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-4">
+                                    <i class="bi bi-instagram"></i>
+                                    <div>
+                                        <h5 class="mb-0">Instagram</h5>
+                                        <p class="mb-0">@_yu0502_</p>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p>&copy; 2025 Lo Lok Yu. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p>Designed by Lo Lok Yu</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'93d27a822376035b',t:'MTc0NjgwNzE0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
